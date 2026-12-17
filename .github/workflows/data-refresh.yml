@@ -53,7 +53,14 @@ jobs:
     runs-on: ubuntu-24.04
     # SwiftNASR's manifest is tools-version 6.3 (via StreamingCSV), so
     # the toolchain has to be Swift 6.3+.
-    container: swift:6.3-noble
+    #
+    # Pulled from the AWS ECR Public mirror of the Docker Official
+    # Images (same image, same digests) rather than Docker Hub. On
+    # 2026-12-16 the hosted runners' preconfigured Docker Hub login
+    # started being rejected ("unauthorized: incorrect username or
+    # password", actions/runner-images#15549), which failed the job at
+    # container init before any step ran. ECR Public needs no login.
+    container: public.ecr.aws/docker/library/swift:6.3-noble
     # Inside a container, run steps default to sh (dash), which has no
     # pipefail or arrays; every script below is bash.
     defaults:
